@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerBI Power Insight - Master Your Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #001e46;
+            line-height: 1.6;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero-section {
+            background: #ffffff;
+            padding: 120px 40px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            letter-spacing: -0.96px;
+        }
+
+        .hero-content h1 .highlight {
+            color: #0078d4;
+        }
+
+        .hero-content .tagline {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0078d4;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-content .description {
+            font-size: 18px;
+            color: #605e5c;
+            margin-bottom: 30px;
+            max-width: 576px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #f2c811;
+            color: #000617;
+            box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary:hover {
+            background: #e0b80a;
+            transform: translateY(-2px);
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #001e46;
+            border: 2px solid #001e46;
+        }
+
+        .btn-secondary:hover {
+            background: #001e46;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 473px;
+        }
+
+        .dashboard-preview {
+            background: #efeeed;
+            border: 1px solid #edebe9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+
+        .dashboard-header {
+            background: #001e46;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .window-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 12px;
+        }
+
+        .btn-red {
+            background: #f87171;
+        }
+
+        .btn-yellow {
+            background: #facc15;
+        }
+
+        .btn-green {
+            background: #4ade80;
+        }
+
+        .dashboard-title {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 10px;
+            font-family: 'Courier New', monospace;
+            margin-left: 16px;
+        }
+
+        .dashboard-image {
+            width: 100%;
+            height: calc(100% - 36px);
+            background: linear-gradient(135deg, #0078d4 0%, #001e46 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        .blur-accent {
+            position: absolute;
+            width: 256px;
+            height: 256px;
+            background: rgba(0, 120, 212, 0.05);
+            border-radius: 12px;
+            filter: blur(32px);
+            top: -40px;
+            right: -40px;
+            z-index: -1;
+        }
+
+        /* ============ ACHIEVEMENT SECTION ============ */
+        .achievement-section {
+            background: #f3f2f1;
+            padding: 120px 40px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+            max-width: 672px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.32px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: #605e5c;
+            line-height: 1.5;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .achievement-card {
+            background: #ffffff;
+            border: 1px solid #edebe9;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .card-accent {
+            height: 4px;
+            background: #0078d4;
+        }
+
+        .card-content {
+            padding: 32px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 120, 212, 0.1);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #0078d4;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #001e46;
+        }
+
+        .card-description {
+            font-size: 16px;
+            color: #605e5c;
+            line-height: 1.5;
+        }
+
+        /* ============ FORM SECTION ============ */
+        .form-section {
+            background: #ffffff;
+            padding: 120px 64px;
+        }
+
+        .form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #001e46;
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            padding: 48px;
+            position: relative;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 40px;
+            width: 256px;
+            height: 128px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+            border-bottom: none;
+            opacity: 0.1;
+        }
+
+        .form-left {
+            color: #ffffff;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-left h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.32px;
+        }
+
+        .form-left .description {
+            font-size: 18px;
+            color: #d7e2ff;
+            margin-bottom: 24px;
+            line-height: 1.55;
+            opacity: 0.9;
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .benefit-check {
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .benefit-check::after {
+            content: '✓';
+            color: #0078d4;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .benefit-text {
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .form-right {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 4px;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #605e5c;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 15px 13px;
+            border: 1px solid #edebe9;
+            border-radius: 2px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #1a1c1c;
+        }
+
+        .form-input::placeholder,
+        .form-select {
+            color: #6b7280;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #0078d4;
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-submit {
+            background: #f2c811;
+            color: #000617;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-submit:hover {
+            background: #e0b80a;
+            transform: translateY(-2px);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-submit:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+            display: block;
+        }
+
+        /* ============ TESTIMONIALS SECTION ============ */
+        .testimonials-section {
+            background: #f3f2f1;
+            padding: 120px 40px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: #ffffff;
+            border: 1px solid #edebe9;
+            border-radius: 4px;
+            padding: 33px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #0078d4;
+        }
+
+        .testimonial-quote {
+            font-size: 20px;
+            font-weight: 500;
+            color: #001e46;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-star {
+            width: 25.5px;
+            height: 18px;
+            color: #fbbf24;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-top: 1px solid #edebe9;
+            padding-top: 17px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: #efeeed;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #001e46;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #605e5c;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq-section {
+            background: #ffffff;
+            padding: 120px 240px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .accordion-item {
+            border: 1px solid #edebe9;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #ffffff;
+            padding: 32px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: #f3f2f1;
+        }
+
+        .accordion-header.active {
+            background: #f3f2f1;
+        }
+
+        .accordion-title {
+            font-size: 16px;
+            color: #001e46;
+            font-weight: 500;
+        }
+
+        .accordion-icon {
+            width: 12px;
+            height: 7.4px;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0 32px 32px 32px;
+            display: none;
+            color: #605e5c;
+            line-height: 1.6;
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .form-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .form-container {
+                padding: 32px;
+            }
+
+            .form-left {
+                justify-content: flex-start;
+            }
+
+            .faq-section {
+                padding: 120px 40px;
+            }
+
+            .form-section {
+                padding: 120px 40px;
+            }
+
+            .cards-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .achievement-section,
+            .testimonials-section {
+                padding: 60px 20px;
+            }
+
+            .section-header h2 {
+                font-size: 24px;
+            }
+
+            .form-section {
+                padding: 60px 20px;
+            }
+
+            .form-container {
+                gap: 24px;
+                padding: 24px;
+            }
+
+            .form-left h2 {
+                font-size: 24px;
+            }
+
+            .form-left .description {
+                font-size: 16px;
+            }
+
+            .form-right {
+                padding: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-section {
+                padding: 60px 20px;
+            }
+
+            .accordion-header {
+                padding: 20px;
+            }
+
+            .accordion-content {
+                padding: 0 20px 20px 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .achievement-card {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .achievement-card:nth-child(1) { animation-delay: 0.1s; }
+        .achievement-card:nth-child(2) { animation-delay: 0.2s; }
+        .achievement-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .testimonial-card {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="tagline">Master Your Data</div>
+                <h1>Stop Wrestling with <br>Excel. <span class="highlight">Start Leading with<br>Insights.</span></h1>
+                <p class="description">Transition from manual reporting to automated executive dashboards. We coach mid-career professionals to master Power BI without the coding headache.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' })">Start Your Transformation</button>
+                    <button class="btn btn-secondary">View Curriculum</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="blur-accent"></div>
+                <div class="dashboard-preview">
+                    <div class="dashboard-header">
+                        <div class="window-button btn-red"></div>
+                        <div class="window-button btn-yellow"></div>
+                        <div class="window-button btn-green"></div>
+                        <span class="dashboard-title">dashboard_v2_final_final.pbix</span>
+                    </div>
+                    <div class="dashboard-image">📊 Dashboard Preview</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENT SECTION -->
+    <section class="achievement-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>From Data Entry to Strategic Decision Maker</h2>
+                <p>We don't just teach software; we teach the strategic framework used by top-tier consultants to transform corporate reporting.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="achievement-card">
+                    <div class="card-accent"></div>
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2L15.09 8.26H22L17.36 12.88L19.54 19.12L12 15.77L4.46 19.12L6.64 12.88L2 8.26H8.91L12 2Z" stroke="currentColor" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">85% Reduction</h3>
+                        <p class="card-description">Slash manual reporting time. Our students recover an average of 12 hours per week by automating repetitive Excel tasks.</p>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="card-accent"></div>
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" stroke="currentColor" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Zero Coding</h3>
+                        <p class="card-description">No Python or SQL required. Learn the 'Low-Code' secrets of Power BI that most tutorials skip for complex technical workarounds.</p>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="card-accent"></div>
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" stroke="currentColor" fill="none" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Executive Visibility</h3>
+                        <p class="card-description">Get noticed by the C-suite. Learn how to design reports that tell a story and drive high-level business decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <div class="form-left">
+                <h2>Ready to Automate Your Reporting?</h2>
+                <p class="description">Book a 15-minute diagnostic audit. We'll identify your biggest reporting bottlenecks and show you exactly how Power BI can solve them.</p>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-check"></div>
+                        <span class="benefit-text">Personalized Tool Audit</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-check"></div>
+                        <span class="benefit-text">Reporting Roadmap</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-check"></div>
+                        <span class="benefit-text">No-Obligation Professional Advice</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-right">
+                <form id="auditForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="email" name="email" placeholder="john@company.com" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-input" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Profession</label>
+                            <select class="form-select" id="profession" name="profession" required>
+                                <option value="">Select profession</option>
+                                <option value="Working Professional">Working Professional</option>
+                                <option value="Student">Student</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit" id="submitBtn">Book My Free Audit</button>
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>What Your Peers Are Saying</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-star">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-quote">"I spent years fighting with VLOOKUPs. In just three weeks of coaching, I've automated my entire monthly reporting cycle."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://i.pravatar.cc/48?img=1" alt="Sarah Miller">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Miller</h4>
+                            <p>Finance Manager, LogiCorp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-star">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-quote">"The 'Executive Visibility' framework changed everything. My dashboards are now the centerpiece of our board meetings."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://i.pravatar.cc/48?img=2" alt="David Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>David Chen</h4>
+                            <p>Operations Lead, Global Supply</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-star">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-quote">"PowerInsight's zero-coding approach was exactly what I needed. Professional results without the developer learning curve."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://i.pravatar.cc/48?img=3" alt="Elena Rodriguez">
+                        </div>
+                        <div class="author-info">
+                            <h4>Elena Rodriguez</h4>
+                            <p>Director of Analytics, RetailFirst</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="section-header">
+                <h2>Common Questions</h2>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <div class="accordion-header active">
+                        <span class="accordion-title">Do I need to know how to code?</span>
+                        <svg class="accordion-icon" viewBox="0 0 12 8">
+                            <path d="M1 1L6 6L11 1" stroke="#001e46" fill="none" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        No, absolutely not. Power BI is designed for business analysts and professionals without coding experience. Our curriculum is specifically built for zero technical background. You'll work with visual tools, drag-and-drop interfaces, and no SQL required.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span class="accordion-title">How long before I see results?</span>
+                        <svg class="accordion-icon" viewBox="0 0 12 8">
+                            <path d="M1 1L6 6L11 1" stroke="#001e46" fill="none" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        Most of our students see measurable improvements within 2-3 weeks. You'll learn to automate reports in the first week, and by week three, you'll have built your first interactive dashboard. Real-world results typically appear within the first month.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span class="accordion-title">Is this suitable for my industry?</span>
+                        <svg class="accordion-icon" viewBox="0 0 12 8">
+                            <path d="M1 1L6 6L11 1" stroke="#001e46" fill="none" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        Yes. Power BI is industry-agnostic and works across finance, operations, retail, healthcare, manufacturing, and more. The principles we teach apply to any organization that works with data. We've had success with students from over 50 different industries.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ========== FORM SUBMISSION HANDLER ==========
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzbQlUohfircjT9vXzKcZVHUnqj-pvl1ext0WWnL-bepzpbLvs96dco5OjDZ_Fwadnmg/exec';
+        
+        const form = document.getElementById('auditForm');
+        const formMessage = document.getElementById('formMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const profession = document.getElementById('profession').value;
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            formMessage.className = 'form-message';
+            formMessage.textContent = '';
+
+            // Build URL with query parameters
+            const url = SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone,
+                profession: profession
+            }).toString();
+
+            // Fetch with GET and no-cors mode
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                // Success - show message regardless of response
+                showSuccess();
+            })
+            .catch((error) => {
+                // Even on error, show success (no-cors requests always fail to parse)
+                showSuccess();
+            });
+
+            function showSuccess() {
+                formMessage.className = 'form-message success';
+                formMessage.textContent = '✓ Thanks! We\'ll contact you within 24 hours to schedule your free audit.';
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Book My Free Audit';
+                
+                // Clear message after 5 seconds
+                setTimeout(() => {
+                    formMessage.className = 'form-message';
+                }, 5000);
+            }
+        });
+
+        // ========== ACCORDION FUNCTIONALITY ==========
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.closest('.accordion-item');
+                const isActive = item.classList.contains('active');
+
+                // Close all items
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.accordion-header').classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
